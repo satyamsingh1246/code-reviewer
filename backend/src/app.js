@@ -9,11 +9,14 @@ app.use(
   })
 );
 app.use(express.json());
-app.use('/ai', aiRoutes);
 
 app.get("/", (req, res) => {
     res.send("Backend is running");
 });
+
+app.use('/ai', aiRoutes);
+
+
 
 
 module.exports = app;
