@@ -8,11 +8,8 @@ The application allows developers to submit code and get automated reviews inclu
 
 ## 🌐 Live Demo
 
-Frontend:
+🚀 Live Application:
 https://code-reviewer-lyart-eight.vercel.app/
-
-Backend API:
-https://code-reviewer-2-y4dv.onrender.com/
 
 ---
 
