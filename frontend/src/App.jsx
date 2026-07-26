@@ -1,39 +1,39 @@
-import { useState, useEffect } from 'react'
-import "prismjs/themes/prism-tomorrow.css"
-import Editor from "react-simple-code-editor"
-import prism from "prismjs"
-import Markdown from "react-markdown"
+import { useState, useEffect } from "react";
+import "prismjs/themes/prism-tomorrow.css";
+import Editor from "react-simple-code-editor";
+import prism from "prismjs";
+import Markdown from "react-markdown";
 import rehypeHighlight from "rehype-highlight";
 import "highlight.js/styles/github-dark.css";
-import axios from 'axios'
-import './App.css'
+import axios from "axios";
+import "./App.css";
 
 function App() {
-  const [ count, setCount ] = useState(0)
-  const [ code, setCode ] = useState(` function sum() {
+  const [count, setCount] = useState(0);
+  const [code, setCode] = useState(` function sum() {
   return 1 + 1
-}`)
+}`);
 
-  const [ review, setReview ] = useState(``)
+  const [review, setReview] = useState(``);
 
   useEffect(() => {
-    prism.highlightAll()
-  }, [])
+    prism.highlightAll();
+  }, []);
 
   async function reviewCode() {
-  try {
-    const response = await axios.post(
-      "http://localhost:3000/ai/get-review",
-      {
-        code: code,
-      }
-    );
+    try {
+      const response = await axios.post(
+        "https://code-reviewer-2-y4dv.onrender.com/ai/get-review",
+        {
+          code: code,
+        },
+      );
 
-    setReview(response.data);
-  } catch (err) {
-    console.error(err.response?.data || err.message);
+      setReview(response.data);
+    } catch (err) {
+      console.error(err.response?.data || err.message);
+    }
   }
-}
 
   return (
     <>
@@ -42,8 +42,10 @@ function App() {
           <div className="code">
             <Editor
               value={code}
-              onValueChange={code => setCode(code)}
-              highlight={code => prism.highlight(code, prism.languages.javascript, "javascript")}
+              onValueChange={(code) => setCode(code)}
+              highlight={(code) =>
+                prism.highlight(code, prism.languages.javascript, "javascript")
+              }
               padding={10}
               style={{
                 fontFamily: '"Fira code", "Fira Mono", monospace',
@@ -51,26 +53,20 @@ function App() {
                 border: "1px solid #ddd",
                 borderRadius: "5px",
                 height: "100%",
-                width: "100%"
+                width: "100%",
               }}
             />
           </div>
-          <div
-            onClick={reviewCode}
-            className="review">Review</div>
+          <div onClick={reviewCode} className="review">
+            Review
+          </div>
         </div>
         <div className="right">
-          <Markdown
-
-            rehypePlugins={[ rehypeHighlight ]}
-
-          >{review}</Markdown>
+          <Markdown rehypePlugins={[rehypeHighlight]}>{review}</Markdown>
         </div>
       </main>
     </>
-  )
+  );
 }
 
-
-
-export default App
+export default App;
